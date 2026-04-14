@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>btv2 Dashboard</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="toolbar">
+        <div class="toolbar-group">
+          <label>File</label>
+          <select id="file-select"></select>
+        </div>
+        <div class="toolbar-group">
+          <label>Product</label>
+          <select id="product-select"></select>
+        </div>
+        <div class="toolbar-group">
+          <label>Normalize</label>
+          <select id="normalization-select"></select>
+        </div>
+        <div class="toolbar-group toolbar-grow">
+          <label>Status</label>
+          <div id="status-line" class="status-line">Loading...</div>
+        </div>
+      </header>
+
+      <section id="combination-row" class="combo-bar hidden">
+        <div class="combo-bar-label">Combination</div>
+        <div class="combo-bar-content">
+          <div id="combination-legs" class="combo-inline-editor"></div>
+          <button id="add-combo-leg" type="button">Add</button>
+          <div id="combination-toolbar" class="status-line combo-summary"></div>
+        </div>
+      </section>
+
+      <section id="final-pnl-row" class="final-pnl-bar hidden">
+        <div class="final-pnl-label">Final PnL</div>
+        <div id="final-pnl-summary" class="final-pnl-content"></div>
+      </section>
+
+      <main class="layout">
+        <section class="chart-column">
+          <div class="chart-block main-block">
+            <div class="chart-label">MAIN PLOT</div>
+            <div class="chart-panel main-panel">
+              <canvas id="main-canvas"></canvas>
+            </div>
+          </div>
+          <div class="chart-block small-block">
+            <div id="pnl-label" class="chart-label">PnL</div>
+            <div class="chart-panel small-panel">
+              <canvas id="pnl-canvas"></canvas>
+            </div>
+          </div>
+          <div class="chart-block small-block">
+            <div id="position-label" class="chart-label">Position</div>
+            <div class="chart-panel small-panel">
+              <canvas id="position-canvas"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <div class="controls-stack">
+            <div class="side-block">
+              <div class="side-label">Display</div>
+              <section class="side-section">
+                <div class="display-subsection">
+                  <div class="display-subtitle">Order Book</div>
+                  <div class="display-row">
+                    <label id="level-l1-label"><input type="checkbox" data-level="0" checked> L1</label>
+                    <label id="level-l2-label"><input type="checkbox" data-level="1" checked> L2</label>
+                    <label id="level-l3-label"><input type="checkbox" data-level="2" checked> L3</label>
+                    <label id="mid-control-label"><input type="checkbox" data-layer="mid"> Mid</label>
+                    <label id="wallmid-control-label"><input type="checkbox" data-layer="wallMid"> Wall Mid</label>
+                  </div>
+                </div>
+
+                <div class="display-subsection">
+                  <div class="display-subtitle">Strategy Activities</div>
+                  <div class="display-row" id="submission-controls">
+                    <label><input type="checkbox" data-layer="quotes" checked> Quotes <span id="count-quotes" class="count-tag"></span></label>
+                    <label><input type="checkbox" data-layer="makeFills" checked> Make Fills <span id="count-makeFills" class="count-tag"></span></label>
+                    <label><input type="checkbox" data-layer="takeFills" checked> Take Fills <span id="count-takeFills" class="count-tag"></span></label>
+                  </div>
+                  <div class="display-row hidden" id="combination-activity-controls">
+                    <label><input type="checkbox" data-layer="longFills" checked> Long Fills <span id="count-longFills" class="count-tag"></span></label>
+                    <label><input type="checkbox" data-layer="shortFills" checked> Short Fills <span id="count-shortFills" class="count-tag"></span></label>
+                  </div>
+                </div>
+
+                <div id="market-trades-display" class="display-subsection">
+                  <div class="display-subtitle">Market Trades</div>
+                  <div class="display-row">
+                    <label><input type="checkbox" data-layer="rawTrades"> Raw <span id="count-rawTrades" class="count-tag"></span></label>
+                    <label><input type="checkbox" data-layer="residualTrades"> Residual <span id="count-residualTrades" class="count-tag"></span></label>
+                    <label><input type="checkbox" data-layer="informedTrades"> Informed <span id="count-informedTrades" class="count-tag"></span></label>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="side-block">
+              <div class="side-label">Filters</div>
+              <section class="side-section">
+                <div class="field-grid">
+                  <label>Min Qty <input id="min-qty" type="number" value="0"></label>
+                  <label>Max Qty <input id="max-qty" type="number" value="999999"></label>
+                </div>
+              </section>
+            </div>
+
+            <div class="side-block">
+              <div class="side-label">Performance</div>
+              <section class="side-section">
+                <div class="slider-group">
+                  <label>Book Budget <span id="book-budget-value"></span></label>
+                  <input id="book-budget" type="range" min="300" max="6000" value="2000" step="100">
+                </div>
+                <div class="slider-group">
+                  <label>Trade Budget <span id="trade-budget-value"></span></label>
+                  <input id="trade-budget" type="range" min="300" max="6000" value="2000" step="100">
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="side-block">
+            <div class="side-label">Inspector</div>
+            <section class="side-section">
+              <div id="inspector"></div>
+            </section>
+          </div>
+
+          <div class="side-block">
+            <div class="side-label">Logs</div>
+            <section class="side-section">
+              <div id="log-viewer" class="scroll-box log-box"></div>
+            </section>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="tooltip" class="tooltip hidden"></div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
